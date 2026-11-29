@@ -23,3 +23,8 @@
 {"id": "q23", "question": "요청 본문의 글자 수나 숫자 범위에 제한을 거는 방법은?", "answer_pages": ["2-fastapi-redis-async_sejin"]}
 {"id": "q24", "question": "latest 태그를 쓰면 항상 최신 이미지를 받는다고 믿어도 돼?", "answer_pages": ["1-docker-concepts_sejin"]}
 {"id": "q25", "question": "이미지와 컨테이너를 설계도에 비유하면 각각 무엇에 해당해?", "answer_pages": ["image-vs-container_huiji", "image-container-layer-registry_mingi", "1-docker-concepts_sejin"]}
+{"id": "q26", "question": "쿠버네티스에서 Pod를 직접 만들지 않고 개수를 적어 두는 리소스를 쓰는 이유는?", "answer_pages": ["k8s-pod-deployment-service_doyu"]}
+{"id": "q27", "question": "다른 Pod의 IP가 계속 바뀌는데 클러스터 안에서 어떻게 찾아가?", "answer_pages": ["k8s-pod-deployment-service_doyu"]}
+{"id": "q28", "question": "내 컴퓨터에서 빌드한 이미지를 kind 클러스터에서 쓰려면 어떻게 해야 해?", "answer_pages": ["k8s-pod-deployment-service_doyu"]}
+{"id": "q29", "question": "컨테이너가 계속 죽었다 살아나기를 반복할 때 직전 에러는 어디서 봐?", "answer_pages": ["k8s-pod-deployment-service_doyu"]}
+{"id": "q30", "question": "새 버전으로 바꾸는 동안 요청이 하나도 실패하지 않게 하려면 무엇을 설정해야 해?", "answer_pages": ["k8s-pod-deployment-service_doyu"]}
