@@ -1,0 +1,5 @@
+{"id": "q26", "question": "Pod를 하나 지웠는데 곧바로 새 Pod가 생기는 건 무엇이 해 주는 일이야?", "answer_pages": ["k8s-pod-deployment-service_doyu"]}
+{"id": "q27", "question": "Pod의 IP가 계속 바뀌는데 다른 Pod는 어떻게 같은 주소로 찾아가?", "answer_pages": ["k8s-pod-deployment-service_doyu"]}
+{"id": "q28", "question": "실습에서 만든 쿠버네티스 리소스를 한꺼번에 정리하려면 어떻게 묶어 두면 돼?", "answer_pages": ["k8s-pod-deployment-service_doyu"]}
+{"id": "q29", "question": "kind에서 내가 빌드한 이미지를 쓰려다 ImagePullBackOff가 나면 뭘 해야 해?", "answer_pages": ["k8s-pod-deployment-service_doyu"]}
+{"id": "q30", "question": "롤링 업데이트 중에 요청이 하나씩 실패할 때 종료되는 Pod에 어떤 설정을 넣으면 돼?", "answer_pages": ["k8s-pod-deployment-service_doyu"]}
