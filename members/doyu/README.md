@@ -11,7 +11,7 @@
 | 3 | `week3/` | 팀원 위키 16페이지 RAG: bge-m3 + Chroma + Claude, 출처 반환, 질문 20개로 Recall@5·MRR@5 채점 | 완료 |
 | 4 | `week4/` | BM25·하이브리드(RRF)·리랭커 비교, FastAPI `/ask` + Docker, 평가 데이터 누수 발견 (발표) | 완료 |
 | 5 | `week5/` | kind 3노드 클러스터, nginx·2주차 API+Redis 배포, 자가 복구·스케일, `ImagePullBackOff`·`CrashLoopBackOff` 재현, 무중단 롤링 업데이트 | 완료 |
-| 6 | — | 4주차 `/ask`를 ConfigMap·Secret·PVC로 k8s 배포 | 예정 |
+| 6 | `week6/` | `/ask`를 kind에 배포: ConfigMap·Secret·PVC, 바뀐 청크만 임베딩하는 재적재 Job, startup·liveness·readiness probe, Redis 캐시, k8s 질문 5개 | 완료 |
 
 ## 주차별 핵심 숫자
 
@@ -22,6 +22,7 @@
 | 3 | chunk_size 200 / 500 | MRR@5 0.938 / 0.925 |
 | 4 | 벡터 → 리랭커(후보 10개) | MRR@5 0.780 → 0.863, 질문당 43ms → 3.2초 |
 | 5 | 롤링 업데이트 중 요청 실패 | 설정 없음 1/60 → readiness + preStop 0/80 |
+| 6 | 위키 재적재 Job / API Pod 재시작 | 처음 16분 → 변화 없으면 22초 / 21초 만에 Ready |
 
 ## 위키 페이지
 
@@ -32,3 +33,4 @@
 | `wiki/pages/rag-pipeline.md` | 3 | 반영됨 |
 | `wiki/pages/hybrid-search-reranker.md` | 4 | 반영됨 |
 | `wiki/pages/k8s-pod-deployment-service.md` | 5 | 반영됨 |
+| `wiki/pages/k8s-configmap-secret-pvc.md` | 6 | 리뷰 대기 |
