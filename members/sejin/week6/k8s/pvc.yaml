@@ -1,0 +1,11 @@
+# Pod가 사라져도 남는 디스크 (compose의 이름 있는 볼륨에 해당)
+# kind 기본 StorageClass(standard, local-path)가 노드 안 폴더를 하나 만들어 준다
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: rag-data
+spec:
+  accessModes: ["ReadWriteOnce"]   # 한 노드에서만 붙일 수 있음 (kind는 노드 1개라 Job과 API가 같이 씀)
+  resources:
+    requests:
+      storage: 5Gi                 # bge-m3 약 2.2GB + Chroma 수 MB

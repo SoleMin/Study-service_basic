@@ -1,0 +1,10 @@
+# 비밀이 아닌 설정값. 이미지를 다시 빌드하지 않고 바꿀 수 있다 (compose의 environment: 에 해당)
+# 4주차 rag.py 가 환경변수로 읽는 값만 넣었다. 청크 크기·k 는 코드에 상수로 박혀 있어 여기서 못 바꾼다.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rag-config
+data:
+  LLM_MODEL: claude-haiku-5-5
+  WIKI_DIR: /wiki          # wiki ConfigMap을 붙이는 경로
+  HF_HOME: /data/hf        # 모델 캐시 -> PVC의 hf 칸
