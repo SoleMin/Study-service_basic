@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-fastapi
+spec:
+  replicas: 1                 # Pod마다 임베딩 모델을 메모리에 올리므로 1개
+  strategy:
+    type: Recreate            # 교체할 때 옛 Pod를 먼저 내려 메모리 확보
+  selector:
+    matchLabels:
+      app: my-fastapi
+  template:
+    metadata:
+      labels:
+        app: my-fastapi
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: api
+          image: my-fastapi:1.4
+          imagePullPolicy: IfNotPresent   # kind load로 넣은 로컬 이미지를 쓴다
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: rag-config            # REDIS_HOST, CACHE_TTL 등
+          env:
+            - name: GOOGLE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: gemini-key
+                  key: GOOGLE_API_KEY
+            - name: HF_HOME
+              value: /models                # 모델 캐시 위치 = PVC
+          startupProbe:                     # 모델 로딩 동안(최대 10분) 아래 두 probe를 미룸
+            httpGet: { path: /health, port: 8000 }
+            periodSeconds: 10
+            failureThreshold: 60
+          readinessProbe:                   # 실패하면 Service에서 제외
+            httpGet: { path: /health, port: 8000 }
+            periodSeconds: 5
+          livenessProbe:                    # 계속 실패하면 컨테이너 재시작
+            httpGet: { path: /health, port: 8000 }
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          resources:
+            requests: { memory: 2500Mi }
+            limits: { memory: 4Gi }
+          volumeMounts:
+            - name: models
+              mountPath: /models
+      volumes:
+        - name: models
+          persistentVolumeClaim:
+            claimName: model-cache
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-fastapi
+spec:
+  selector:
+    app: my-fastapi
+  ports:
+    - port: 80
+      targetPort: 8000

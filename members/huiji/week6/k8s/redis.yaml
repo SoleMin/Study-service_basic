@@ -1,0 +1,44 @@
+# 2주차 compose의 `redis: image: redis:7-alpine` 을 k8s로 옮긴 것
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  labels:
+    app: redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis          # 아래 Pod label과 같아야 Deployment가 Pod를 관리한다
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          # 캐시 전용 설정: 메모리가 차면 오래된 키부터 지우고, 디스크 저장은 끈다
+          args: ["--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru", "--save", ""]
+          ports:
+            - containerPort: 6379
+          readinessProbe:
+            exec:
+              command: ["redis-cli", "ping"]
+            periodSeconds: 5
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { memory: 192Mi }
+---
+# Service 이름(redis)이 곧 클러스터 DNS 이름이다.
+# FastAPI Pod는 REDIS_HOST=redis 로 접속한다 (compose의 서비스 이름과 같은 역할).
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+spec:
+  selector:
+    app: redis            # 이 label을 가진 Pod로 트래픽을 보낸다
+  ports:
+    - port: 6379
+      targetPort: 6379
