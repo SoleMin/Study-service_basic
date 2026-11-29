@@ -1,0 +1,5 @@
+{"id": "q31", "question": "Pod 하나를 강제로 지웠을 때 쿠버네티스와 compose는 각각 어떻게 반응해?", "answer_pages": ["5-k8s-desired-state_sejin"]}
+{"id": "q32", "question": "명령으로 레플리카 수를 바꿔 놓고 원래 YAML을 다시 적용하면 어떻게 돼?", "answer_pages": ["5-k8s-desired-state_sejin"]}
+{"id": "q33", "question": "윈도우에서 클러스터와 파일의 차이를 비교하는 명령이 실행 파일을 못 찾는다고 나오면 어떻게 해?", "answer_pages": ["5-k8s-desired-state_sejin"]}
+{"id": "q34", "question": "API 키를 Secret에 넣으면 클러스터 안에서 암호화되어 보호돼?", "answer_pages": ["k8s-configmap-secret-pvc_doyu"]}
+{"id": "q35", "question": "볼륨 요청을 만들었는데 상태가 계속 대기 중으로 남아 있어. 고장일까?", "answer_pages": ["k8s-configmap-secret-pvc_doyu"]}

@@ -1,0 +1,55 @@
+# 4주차 /ask API. 키는 Secret, 설정은 ConfigMap, 벡터 DB와 모델은 PVC에서 읽기만 한다
+# 순서: reindex Job이 Complete 된 뒤에 apply (DB가 비어 있으면 오프라인이라 모델을 못 받아 실패)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rag-api
+spec:
+  replicas: 1                      # PVC가 ReadWriteOnce + 메모리(모델 약 2GB) 때문에 1개
+  selector:
+    matchLabels:
+      app: rag-api
+  template:
+    metadata:
+      labels:
+        app: rag-api
+    spec:
+      containers:
+        - name: api
+          image: rag-api:week6
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: rag-config
+            - secretRef:
+                name: llm-key      # ANTHROPIC_API_KEY 한 줄만 들어 있음 (명령으로 생성)
+          volumeMounts:
+            - { name: data, mountPath: /app/chroma_db, subPath: chroma }
+            - { name: data, mountPath: /data/hf, subPath: hf }
+          startupProbe:            # 모델 로드가 끝날 때까지는 liveness를 미룬다 (최대 5초 x 60 = 5분)
+            httpGet: { path: /health, port: 8000 }
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:          # 실패하면 Service 명단에서 뺀다
+            httpGet: { path: /health, port: 8000 }
+            periodSeconds: 5
+          livenessProbe:           # 실패가 3번 이어지면 컨테이너를 재시작한다
+            httpGet: { path: /health, port: 8000 }
+            periodSeconds: 10
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: rag-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rag-api
+spec:
+  selector:
+    app: rag-api
+  ports:
+    - port: 80
+      targetPort: 8000
