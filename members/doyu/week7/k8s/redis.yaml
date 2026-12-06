@@ -1,0 +1,29 @@
+# 선택 과제: 2주차 Redis를 RAG API 캐시로 (같은 질문이면 검색과 LLM 호출을 건너뛴다)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  namespace: rag
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: redis}
+  template:
+    metadata:
+      labels: {app: redis}
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          ports: [{containerPort: 6379}]
+          resources:
+            limits: {memory: 128Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  namespace: rag
+spec:
+  selector: {app: redis}
+  ports: [{port: 6379, targetPort: 6379}]
