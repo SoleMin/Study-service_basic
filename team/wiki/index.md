@@ -38,6 +38,8 @@
 | 3 | [RAG 기초: 팀 위키에 질문하기 (3주차)](3-rag-basics_sejin.md) | RAG는 질문과 관련된 문서를 먼저 검색해 LLM에게 함께 건네고, 그 자료를 근거로 답변하게 하는 시스템이… | sejin |
 | 4 | [하이브리드 검색과 리랭커](hybrid-search-reranker_doyu.md) | 하이브리드 검색은 키워드 검색(BM25)과 벡터 검색의 결과를 순위로 합치는 것이고, 리랭커는 넉넉히 뽑은… | doyu |
 | 5 | [Pod, Deployment, Service, Namespace의 관계](k8s-pod-deployment-service_doyu.md) | Pod는 컨테이너가 실제로 도는 가장 작은 단위, Deployment는 "이 Pod를 몇 개 유지해"라는 원… | doyu |
+| 6 | [ConfigMap, Secret, PVC로 RAG 앱 배포하기](k8s-configmap-secret-pvc_doyu.md) | ConfigMap은 코드 밖에 둔 설정값, Secret은 API 키 같은 민감한 값, PVC(Persiste… | doyu |
+| 7 | [7주 회고: Docker에서 k8s 위 RAG API까지](7-week-retrospective_doyu.md) | 7주 동안 Python 앱 이미지 하나(1주차)에서 시작해, 팀 위키에 질문하면 출처와 함께 답하는 RAG… | doyu |
 
 ## 같은 주제 후보
 

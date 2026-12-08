@@ -12,6 +12,7 @@
 | 4 | `week4/` | BM25·하이브리드(RRF)·리랭커 비교, FastAPI `/ask` + Docker, 평가 데이터 누수 발견 (발표) | 완료 |
 | 5 | `week5/` | kind 3노드 클러스터, nginx·2주차 API+Redis 배포, 자가 복구·스케일, `ImagePullBackOff`·`CrashLoopBackOff` 재현, 무중단 롤링 업데이트 | 완료 |
 | 6 | `week6/` | `/ask`를 kind에 배포: ConfigMap·Secret·PVC, 바뀐 청크만 임베딩하는 재적재 Job, startup·liveness·readiness probe, Redis 캐시, k8s 질문 5개 | 완료 |
+| 7 | `week7/` | 최종 RAG API: 하이브리드 검색, 레플리카 2개, `/search`로 클러스터 안 채점, 요청 로그, 색인 버전 캐시 키, [구조도](week7/README.md) | 완료 |
 
 ## 주차별 핵심 숫자
 
@@ -23,6 +24,7 @@
 | 4 | 벡터 → 리랭커(후보 10개) | MRR@5 0.780 → 0.863, 질문당 43ms → 3.2초 |
 | 5 | 롤링 업데이트 중 요청 실패 | 설정 없음 1/60 → readiness + preStop 0/80 |
 | 6 | 위키 재적재 Job / API Pod 재시작 | 처음 16분 → 변화 없으면 22초 / 21초 만에 Ready |
+| 7 | 클러스터 안 API, 질문 30개 / Pod 삭제 중 요청 | MRR@5 0.734 → hybrid 0.800 / 240개 모두 성공 |
 
 ## 위키 페이지
 
@@ -33,4 +35,5 @@
 | `wiki/pages/rag-pipeline.md` | 3 | 반영됨 |
 | `wiki/pages/hybrid-search-reranker.md` | 4 | 반영됨 |
 | `wiki/pages/k8s-pod-deployment-service.md` | 5 | 반영됨 |
-| `wiki/pages/k8s-configmap-secret-pvc.md` | 6 | 리뷰 대기 |
+| `wiki/pages/k8s-configmap-secret-pvc.md` | 6 | 반영 (이 PR) |
+| `wiki/pages/7-week-retrospective.md` | 7 | 반영 (이 PR) |
