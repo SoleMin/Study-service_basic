@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+redis
+google-genai
+chromadb==1.5.9
+sentence-transformers
+langchain-text-splitters

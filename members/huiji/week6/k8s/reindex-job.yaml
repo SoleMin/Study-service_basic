@@ -1,0 +1,43 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: reindex-wiki
+spec:
+  backoffLimit: 1
+  ttlSecondsAfterFinished: 300     # 끝나고 5분 뒤 자동 삭제
+  template:
+    spec:
+      restartPolicy: Never
+      enableServiceLinks: false
+      initContainers:
+        - name: clone-wiki          # GitHub main의 최신 팀 위키를 받는다
+          image: alpine/git:v2.47.2
+          args: ["clone", "--depth", "1", "https://github.com/SoleMin/Study-service_basic.git", "/repo"]
+          volumeMounts:
+            - name: repo
+              mountPath: /repo
+      containers:
+        - name: reindex
+          image: my-fastapi:1.4
+          imagePullPolicy: IfNotPresent
+          command: ["python", "reindex.py"]
+          envFrom:
+            - configMapRef:
+                name: rag-config
+          env:
+            - name: HF_HOME
+              value: /models
+          resources:
+            requests: { memory: 2Gi }
+            limits: { memory: 4Gi }
+          volumeMounts:
+            - name: repo
+              mountPath: /repo
+            - name: models
+              mountPath: /models
+      volumes:
+        - name: repo
+          emptyDir: {}
+        - name: models
+          persistentVolumeClaim:
+            claimName: model-cache
