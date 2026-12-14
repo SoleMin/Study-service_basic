@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rag-api
+  namespace: rag
+spec:
+  replicas: 1
+  # Docker Desktop 메모리가 8GB라 Pod 두 개(모델 각 2~5GB)를 동시에 못 띄운다.
+  # 그래서 업데이트할 때 새 Pod를 먼저 띄우지 않고(maxSurge 0), 옛 Pod를 먼저 내린다 → 그동안은 중단된다
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 0, maxUnavailable: 1}
+  selector:
+    matchLabels: {app: rag-api}
+  template:
+    metadata:
+      labels: {app: rag-api}
+    spec:
+      containers:
+        - name: api
+          image: doyu-week6-rag:1.0
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 8000}]
+          envFrom:
+            - configMapRef: {name: rag-config}   # 설정
+            - secretRef: {name: rag-secret}      # API 키
+          resources:
+            requests: {memory: 3Gi}
+            limits: {memory: 6Gi}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+          # 모델을 메모리에 올리는 데 1분 넘게 걸린다. 그동안 liveness가 실패로 세지 않게 startupProbe로 기다려 준다
+          startupProbe:
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 5
+            failureThreshold: 60     # 최대 5분
+          livenessProbe:             # 멈춰서 응답이 없으면 재시작
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:            # 색인이 준비됐을 때만 Service에 넣는다
+            httpGet: {path: /ready, port: 8000}
+            periodSeconds: 5
+          lifecycle:
+            preStop:
+              exec: {command: ["sleep", "5"]}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: rag-data}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rag-api
+  namespace: rag
+spec:
+  selector: {app: rag-api}
+  ports: [{port: 8000, targetPort: 8000}]

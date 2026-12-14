@@ -1,0 +1,32 @@
+# 위키가 바뀌면: 1) wiki-docs ConfigMap 갱신  2) kubectl apply -f reindex-job.yaml  3) kubectl rollout restart deploy/rag-api
+# Job은 한 번 만들면 spec을 바꿀 수 없고, 같은 이름이 남아 있으면 apply해도 다시 돌지 않는다(unchanged).
+# 그래서 끝나고 60초 뒤 스스로 지워지게(ttlSecondsAfterFinished) 해서 다음 apply가 새 Job을 만들게 했다.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: reindex
+  namespace: rag
+spec:
+  ttlSecondsAfterFinished: 60
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: reindex
+          image: doyu-rag:7.0
+          imagePullPolicy: IfNotPresent
+          command: ["python", "reindex.py"]
+          envFrom:
+            - configMapRef: {name: rag-config}
+          resources:
+            requests: {memory: 1500Mi}
+            limits: {memory: 5Gi}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: wiki, mountPath: /wiki, readOnly: true}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: rag-data}
+        - name: wiki
+          configMap: {name: wiki-docs}

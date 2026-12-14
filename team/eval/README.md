@@ -1,7 +1,7 @@
 # 팀 평가 기준 (3주차 v1)
 
 - 문서: `team/wiki/` (개인 위키를 `scripts/merge_wiki.py`로 모은 것). 평가 전에 항상 병합부터 해요.
-- `questions.jsonl`: 질문 25개. 한 줄에 `{"id", "question", "answer_pages"}`.
+- `questions.jsonl`: 질문 30개 (6주차에 k8s 질문 q26~q30 추가). 한 줄에 `{"id", "question", "answer_pages"}`.
   - 정답은 **팀 위키 파일 이름**(확장자 제외) `파일이름_이름` (예: `docker-compose_mingi`).
   - 같은 주제를 여러 명이 썼으면 `answer_pages`에 모두 적고, 그중 하나만 찾아도 정답이에요.
   - 질문은 페이지 문장을 그대로 베끼지 않고 바꿔 말했어요 (키워드 검색만 유리해지지 않게).

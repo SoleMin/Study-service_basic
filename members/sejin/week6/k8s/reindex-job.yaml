@@ -1,0 +1,33 @@
+# 위키 -> 청크 -> 임베딩 -> PVC의 Chroma 재적재. 한 번 실행하고 끝나는 Pod (compose의 `docker compose run` 에 해당)
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: reindex
+spec:
+  ttlSecondsAfterFinished: 600     # 끝나고 10분 뒤 Job이 스스로 지워짐 -> 다음 apply 때 다시 실행됨
+  backoffLimit: 1                  # 실패하면 한 번만 다시 시도
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: reindex
+          image: rag-api:week6
+          imagePullPolicy: IfNotPresent
+          command: ["python", "reindex.py"]
+          envFrom:
+            - configMapRef:
+                name: rag-config
+          env:
+            - name: HF_HUB_OFFLINE   # 이미지 기본값 1을 덮어씀: Job만 모델을 내려받는다
+              value: "0"
+          volumeMounts:
+            - { name: data, mountPath: /app/chroma_db, subPath: chroma }
+            - { name: data, mountPath: /data/hf, subPath: hf }
+            - { name: wiki, mountPath: /wiki }
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: rag-data
+        - name: wiki
+          configMap:
+            name: wiki

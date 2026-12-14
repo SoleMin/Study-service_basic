@@ -1,0 +1,18 @@
+# 코드를 다시 빌드하지 않고 바꾸고 싶은 설정. 바꾼 뒤에는 kubectl rollout restart로 Pod를 새로 띄운다
+# (환경변수는 Pod가 뜰 때 한 번 읽히기 때문에, ConfigMap만 고치면 돌고 있는 Pod에는 반영되지 않는다)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rag-config
+  namespace: rag
+data:
+  RETRIEVER: "vector"      # vector | hybrid | rerank
+  TOP_K: "5"
+  CANDIDATES: "10"         # rerank일 때 리랭커에 넘길 후보 수
+  HYBRID_WEIGHTS: "0.7,0.3" # hybrid일 때 벡터, BM25 가중치
+  LLM_MODEL: "claude-opus-5-5"
+  CHUNK_SIZE: "500"        # reindex Job이 쓰는 값 (팀 기준선)
+  CHUNK_OVERLAP: "50"
+  PRELOAD_RERANKER: "false" # CPU 노드에선 리랭커를 안 쓰니 받지 않는다 (2GB, 160초 절약)
+  REDIS_HOST: "redis"      # 비우면 캐시를 쓰지 않는다
+  CACHE_TTL: "3600"
